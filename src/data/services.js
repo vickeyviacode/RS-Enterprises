@@ -235,28 +235,7 @@ const services = [
       'Annual health report and recommendations',
     ],
   },
-  {
-    id: 11,
-    icon: HiOutlineBuildingOffice2,
-    title: 'Split AC Service',
-    shortDesc:
-      'Complete split AC service covering all brands and models available.',
-    description:
-      'RS Enterprises offers specialized split AC service for all brands including LG, Samsung, Voltas, Daikin, Hitachi, Blue Star, O General, and more. Our technicians are trained to handle various split AC models and provide comprehensive service.',
-    commonProblems: [
-      'Split AC not cooling effectively',
-      'Outdoor unit not running',
-      'Remote control not working',
-      'Error codes on display',
-    ],
-    process: [
-      'Brand-specific diagnostic approach',
-      'Inspection of both indoor and outdoor units',
-      'Cleaning, repair, or part replacement',
-      'Refrigerant level check',
-      'Full system performance testing',
-    ],
-  },
+
   {
     id: 12,
     icon: HiOutlineTv,
