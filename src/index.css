@@ -212,3 +212,8 @@
   @apply opacity-100;
 }
 
+/* Hide video picture-in-picture and other default overlay controls */
+video::-webkit-media-controls-picture-in-picture-button {
+  display: none !important;
+}
+

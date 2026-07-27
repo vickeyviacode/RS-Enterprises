@@ -1,18 +1,90 @@
-import { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import PageHeader from '../components/PageHeader';
-import { HiXMark } from 'react-icons/hi2';
 
 const galleryItems = [
-  { title: 'AC Cleaning', category: 'AC Cleaning', image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80' },
-  { title: 'Split AC Installation', category: 'AC Installation', image: 'https://images.unsplash.com/photo-1581092919535-7146ff1a590b?auto=format&fit=crop&w=900&q=80' },
-  { title: 'Technician Repair Visit', category: 'AC Repair', image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80' },
-  { title: 'Outdoor Unit Service', category: 'Outdoor Unit Service', image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80' },
-  { title: 'Indoor Unit Service', category: 'Indoor Unit Service', image: 'https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?auto=format&fit=crop&w=900&q=80' },
-  { title: 'Commercial AC Maintenance', category: 'Commercial AC Maintenance', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80' },
+  {
+    video: '/gallery/ac-cleaning.mp4',
+    title: 'AC Deep Cleaning',
+    subtitle: 'Professional Coil Washing'
+  },
+  {
+    video: '/gallery/ac-installation.mp4',
+    title: 'Split AC Installation',
+    subtitle: 'Neat & Secure Installation'
+  },
+  {
+    video: '/gallery/repair-visit.mp4',
+    title: 'AC Repair Service',
+    subtitle: 'Quick Fault Diagnosis'
+  },
+  {
+    video: '/gallery/indoor-service.mp4',
+    title: 'Outdoor Unit Service',
+    subtitle: 'Complete Outdoor Maintenance'
+  },
+  {
+    video: '/gallery/outdoor-service.mp4',
+    title: 'Indoor Unit Service',
+    subtitle: 'Cooling Performance Check'
+  },
+  {
+    video: '/gallery/commercial-maintenance.mp4',
+    title: 'Commercial AC Maintenance',
+    subtitle: 'Office & Industrial Service'
+  },
 ];
 
 export default function Gallery() {
-  const [selected, setSelected] = useState(null);
+  const videoRefs = useRef([]);
+  const [activeVideoIndex, setActiveVideoIndex] = useState(null);
+
+  const playVideo = (index) => {
+    videoRefs.current.forEach((video, videoIndex) => {
+      if (!video) return;
+      if (videoIndex !== index) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    });
+
+    const selectedVideo = videoRefs.current[index];
+    if (selectedVideo) {
+      selectedVideo.currentTime = 0;
+      selectedVideo.play().catch((err) => {
+        console.warn('Video play failed:', err);
+      });
+      setActiveVideoIndex(index);
+    }
+  };
+
+  const stopVideo = (index) => {
+    const selectedVideo = videoRefs.current[index];
+    if (selectedVideo) {
+      selectedVideo.pause();
+      selectedVideo.currentTime = 0;
+      if (activeVideoIndex === index) {
+        setActiveVideoIndex(null);
+      }
+    }
+  };
+
+  const handleTouchToggle = (index, e) => {
+    e.stopPropagation();
+    if (activeVideoIndex === index) {
+      stopVideo(index);
+    } else {
+      playVideo(index);
+    }
+  };
+
+  const handleVideoError = (e, videoUrl) => {
+    console.error(`Video unavailable: ${videoUrl}`);
+    e.target.style.display = 'none';
+    const fallback = e.target.nextElementSibling;
+    if (fallback) {
+      fallback.style.display = 'flex';
+    }
+  };
 
   return (
     <>
@@ -24,53 +96,46 @@ export default function Gallery() {
       <section className="section-padding bg-white">
         <div className="container-custom">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {galleryItems.map((item) => (
-              <button
-                type="button"
-                key={item.title}
-                onClick={() => setSelected(item)}
-                className="group text-left"
+            {galleryItems.map((item, index) => (
+              <div
+                key={index}
+                className="group relative overflow-hidden rounded-2xl bg-black shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer"
+                onMouseEnter={() => playVideo(index)}
+                onMouseLeave={() => stopVideo(index)}
+                onClick={(e) => handleTouchToggle(index, e)}
               >
-                <div className="relative overflow-hidden rounded-2xl shadow-md">
-                  <img
-                    src={item.image}
-                    alt={`${item.title} by RS Enterprises`}
-                    className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    onError={(event) => {
-                      event.currentTarget.src = 'https://images.unsplash.com/photo-1581091215367-59ab6b54511b?auto=format&fit=crop&w=900&q=80';
-                    }}
-                  />
-                  <span className="absolute left-3 top-3 rounded-full bg-accent-600 px-3 py-1 text-xs font-bold text-white">
-                    {item.category}
-                  </span>
-                  <div className="absolute inset-0 flex items-center justify-center bg-primary-900/60 opacity-0 transition group-hover:opacity-100">
-                    <span className="rounded-lg border-2 border-white px-4 py-2 font-bold text-white">Preview</span>
-                  </div>
+                <video
+                  ref={(element) => {
+                    videoRefs.current[index] = element;
+                  }}
+                  src={`${item.video}#t=0.001`}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  disablePictureInPicture
+                  onError={(e) => handleVideoError(e, item.video)}
+                  className="block h-80 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-5 pb-5 pt-20 transition-all duration-300">
+                  <h3 className="text-xl font-bold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-gray-200">
+                    {item.subtitle}
+                  </p>
                 </div>
-                <h2 className="mt-3 text-lg font-bold text-primary-500">{item.title}</h2>
-              </button>
+
+                {/* Fallback area if video fails to load */}
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-gray-800 text-white hidden z-10">
+                  <span className="text-sm font-medium">Video unavailable</span>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
-
-      {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true">
-          <button
-            type="button"
-            onClick={() => setSelected(null)}
-            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
-            aria-label="Close image preview"
-          >
-            <HiXMark className="h-7 w-7" />
-          </button>
-          <div className="max-w-4xl">
-            <img src={selected.image} alt={`${selected.title} preview`} className="max-h-[78vh] rounded-2xl object-contain" />
-            <p className="mt-4 text-center font-bold text-white">{selected.title}</p>
-          </div>
-        </div>
-      )}
     </>
   );
 }

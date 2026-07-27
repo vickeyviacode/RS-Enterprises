@@ -1,20 +1,54 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { HiXMark } from 'react-icons/hi2';
-import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
 const galleryItems = [
-  { id: 1, title: 'AC Deep Cleaning', category: 'Cleaning', desc: 'Before and after thorough AC cleaning service' },
-  { id: 2, title: 'Indoor Unit Servicing', category: 'Servicing', desc: 'Professional indoor unit maintenance and repair' },
-  { id: 3, title: 'Outdoor Unit Servicing', category: 'Servicing', desc: 'Complete outdoor unit inspection and service' },
-  { id: 4, title: 'AC Installation Work', category: 'Installation', desc: 'Expert split AC installation in progress' },
-  { id: 5, title: 'Commercial AC Maintenance', category: 'Commercial', desc: 'Large-scale commercial AC system maintenance' },
-  { id: 6, title: 'Window AC Service', category: 'Servicing', desc: 'Professional window AC removal and servicing' },
+  {
+    id: 1,
+    category: "Cleaning",
+    title: "AC Deep Cleaning",
+    desc: "Before and after thorough AC cleaning service",
+    video: "/gallery-videos/ac-deep-cleaning.mp4",
+  },
+  {
+    id: 2,
+    category: "Servicing",
+    title: "Indoor Unit Servicing",
+    desc: "Professional indoor unit maintenance and repair",
+    video: "/gallery-videos/indoor-unit-servicing.mp4",
+  },
+  {
+    id: 3,
+    category: "Servicing",
+    title: "Outdoor Unit Servicing",
+    desc: "Complete outdoor unit inspection and service",
+    video: "/gallery-videos/outdoor-unit-servicing.mp4",
+  },
+  {
+    id: 4,
+    category: "Installation",
+    title: "AC Installation Work",
+    desc: "Professional AC installation for homes and offices",
+    video: "/gallery-videos/ac-installation-work.mp4",
+  },
+  {
+    id: 5,
+    category: "Commercial",
+    title: "Commercial AC Maintenance",
+    desc: "Reliable maintenance for commercial AC systems",
+    video: "/gallery-videos/commercial-ac-maintenance.mp4",
+  },
+  {
+    id: 6,
+    category: "Servicing",
+    title: "Window AC Service",
+    desc: "Complete window AC inspection, cleaning, and repair",
+    video: "/gallery-videos/window-ac-service.mp4",
+  },
 ];
 
-export default function Gallery() {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [selectedImage, setSelectedImage] = useState(null);
+export default function GalleryPreview() {
+  const videoRefs = useRef([]);
   const sectionRef = useRef(null);
+  const [activeVideoIndex, setActiveVideoIndex] = useState(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -35,29 +69,59 @@ export default function Gallery() {
     return () => observer.disconnect();
   }, []);
 
-  const openLightbox = (item) => {
-    setSelectedImage(item);
-    setLightboxOpen(true);
-    document.body.style.overflow = 'hidden';
+  const playVideo = (index) => {
+    videoRefs.current.forEach((video, videoIndex) => {
+      if (!video) return;
+      if (videoIndex !== index) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    });
+
+    const selectedVideo = videoRefs.current[index];
+    if (selectedVideo) {
+      selectedVideo.currentTime = 0;
+      selectedVideo.play().catch((err) => {
+        console.warn('Video play failed:', err);
+      });
+      setActiveVideoIndex(index);
+    }
   };
 
-  const closeLightbox = () => {
-    setLightboxOpen(false);
-    setSelectedImage(null);
-    document.body.style.overflow = '';
+  const stopVideo = (index) => {
+    const selectedVideo = videoRefs.current[index];
+    if (selectedVideo) {
+      selectedVideo.pause();
+      selectedVideo.currentTime = 0;
+      if (activeVideoIndex === index) {
+        setActiveVideoIndex(null);
+      }
+    }
   };
 
-  const navigate = (direction) => {
-    const currentIndex = galleryItems.findIndex((item) => item.id === selectedImage.id);
-    const newIndex = (currentIndex + direction + galleryItems.length) % galleryItems.length;
-    setSelectedImage(galleryItems[newIndex]);
+  const handleMobileVideoToggle = (index, e) => {
+    e.stopPropagation();
+    if (activeVideoIndex === index) {
+      stopVideo(index);
+    } else {
+      playVideo(index);
+    }
+  };
+
+  const handleVideoError = (e, videoUrl) => {
+    console.error(`Video unavailable: ${videoUrl}`);
+    e.target.style.display = 'none';
+    const fallback = e.target.nextElementSibling;
+    if (fallback) {
+      fallback.style.display = 'flex';
+    }
   };
 
   return (
     <section ref={sectionRef} className="section-padding bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 reveal">
-          <h2 className="section-heading">Before & After Gallery</h2>
+          <h2 className="section-heading">Before &amp; After Gallery</h2>
           <p className="section-subheading">
             See the quality of our work through our service gallery
           </p>
@@ -67,85 +131,45 @@ export default function Gallery() {
           {galleryItems.map((item, index) => (
             <div
               key={item.id}
-              className="reveal group cursor-pointer"
+              className="reveal cursor-pointer"
               style={{ transitionDelay: `${index * 100}ms` }}
-              onClick={() => openLightbox(item)}
+              onMouseEnter={() => playVideo(index)}
+              onMouseLeave={() => stopVideo(index)}
+              onClick={(e) => handleMobileVideoToggle(index, e)}
             >
-              <div className="relative rounded-xl overflow-hidden img-zoom">
-                <div className="aspect-[4/3] bg-gradient-to-br from-primary-200 to-accent-100 flex items-center justify-center">
-                  <div className="text-center p-4">
-                    <p className="text-primary-500 font-medium">{item.title}</p>
-                    <p className="text-gray-500 text-xs mt-1">Image Placeholder</p>
-                  </div>
+              <div className="relative w-full h-80 overflow-hidden rounded-2xl bg-black">
+                <video
+                  ref={(element) => {
+                    videoRefs.current[index] = element;
+                  }}
+                  src={`${item.video}#t=0.001`}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  disablePictureInPicture
+                  onError={(e) => handleVideoError(e, item.video)}
+                  className="w-full h-full object-cover"
+                />
+                
+                {/* Fallback area if video fails to load */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-800 text-white hidden">
+                  <span className="text-sm font-medium">Video unavailable</span>
                 </div>
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-primary-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <span className="text-white font-medium px-4 py-2 border-2 border-white rounded-lg text-sm">
-                    View
-                  </span>
-                </div>
-                {/* Category Tag */}
-                <span className="absolute top-3 left-3 px-3 py-1 bg-accent-500 text-white text-xs font-medium rounded-full">
+
+                {/* Category badge — above video */}
+                <span className="absolute top-3 left-3 z-10 px-3 py-1 bg-accent-500 text-white text-xs font-medium rounded-full">
                   {item.category}
                 </span>
               </div>
-              <p className="mt-2 text-gray-600 text-sm">{item.desc}</p>
+
+              {/* Card text */}
+              <p className="mt-2 font-semibold text-primary-500 text-base">{item.title}</p>
+              <p className="mt-1 text-gray-600 text-sm">{item.desc}</p>
             </div>
           ))}
         </div>
       </div>
-
-      {/* Lightbox */}
-      {lightboxOpen && selectedImage && (
-        <div
-          className="lightbox-overlay"
-          onClick={closeLightbox}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Image preview"
-        >
-          <button
-            onClick={closeLightbox}
-            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors z-10"
-            aria-label="Close preview"
-          >
-            <HiXMark className="w-6 h-6" />
-          </button>
-
-          <button
-            onClick={(e) => { e.stopPropagation(); navigate(-1); }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors"
-            aria-label="Previous image"
-          >
-            <FiChevronLeft className="w-6 h-6" />
-          </button>
-
-          <div
-            className="max-w-3xl w-full mx-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="aspect-video bg-gradient-to-br from-primary-500 to-primary-700 rounded-2xl flex items-center justify-center">
-              <div className="text-center text-white">
-                <p className="text-2xl font-bold">{selectedImage.title}</p>
-                <p className="text-accent-200 mt-2">{selectedImage.desc}</p>
-                <p className="text-gray-400 text-sm mt-2">Image Placeholder</p>
-              </div>
-            </div>
-            <p className="text-center text-white mt-4 text-sm">
-              {selectedImage.title} - {selectedImage.category}
-            </p>
-          </div>
-
-          <button
-            onClick={(e) => { e.stopPropagation(); navigate(1); }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors"
-            aria-label="Next image"
-          >
-            <FiChevronRight className="w-6 h-6" />
-          </button>
-        </div>
-      )}
     </section>
   );
 }
-

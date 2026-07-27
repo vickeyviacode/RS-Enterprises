@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { HiArrowRight } from 'react-icons/hi2';
+
 import services from '../data/services';
 
 export default function ServicesPreview() {
@@ -53,13 +52,7 @@ export default function ServicesPreview() {
                 <p className="text-gray-600 text-sm leading-relaxed mb-4">
                   {service.shortDesc}
                 </p>
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 text-accent-600 font-medium text-sm hover:gap-3 transition-all"
-                >
-                  Learn More
-                  <HiArrowRight className="w-4 h-4" />
-                </Link>
+
               </div>
             );
           })}
