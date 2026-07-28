@@ -82,16 +82,19 @@ export default function Hero() {
               {/* Decorative circles */}
               <div className="absolute -top-10 -right-10 w-32 h-32 bg-accent-500/20 rounded-full blur-xl" />
               <div className="absolute -bottom-5 -left-5 w-24 h-24 bg-primary-400/20 rounded-full blur-xl" />
-              
-              {/* Hero Image Placeholder */}
-              <div className="relative w-80 h-80 md:w-96 md:h-96 rounded-2xl bg-gradient-to-br from-primary-600 to-primary-700 border border-primary-400/30 backdrop-blur-sm flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-accent-500/20 flex items-center justify-center">
-                    <HiCalendarDays className="w-12 h-12 text-accent-300" />
-                  </div>
-                  <p className="text-white/80 text-lg">AC Technician</p>
-                  <p className="text-accent-300 text-sm">Image Placeholder</p>
-                </div>
+
+             {/* Hero Technician Image */}
+<div className="relative w-80 h-80 md:w-96 md:h-96 overflow-hidden rounded-2xl shadow-2xl">
+  <img
+    src="/service-images/ac-technician.jpg"
+    alt="RS Enterprises AC Technician"
+    className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+    loading="eager"
+  />
+
+  {/* Optional dark overlay */}
+  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+</div>
 
                 {/* Floating Card */}
                 <div className="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-2xl p-4 w-56 animate-float">
@@ -112,7 +115,6 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-          </div>
         </div>
       </div>
 

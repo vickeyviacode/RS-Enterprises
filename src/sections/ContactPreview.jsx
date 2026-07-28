@@ -100,12 +100,17 @@ export default function ContactPreview() {
                 Send Message
               </button>
             </form>
-            <div className="flex min-h-64 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-100 to-accent-100 p-6 text-center shadow-md">
-              <div>
-                <FiMapPin className="mx-auto mb-3 h-10 w-10 text-accent-700" />
-                <p className="font-bold text-primary-500">Google Maps Placeholder</p>
-                <p className="mt-2 text-sm text-gray-600">{companyDetails.address.full}</p>
-              </div>
+            <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-lg">
+              <iframe
+                title="RS Enterprises Location Map"
+                src="https://maps.google.com/maps?q=3%2F59%2C%20Mudichur%20Main%20Road%2C%20Mannivakkam%2C%20Chennai%20-%20600048&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+                width="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-[300px] w-full md:h-[350px] lg:h-[400px]"
+              />
             </div>
           </div>
         </div>

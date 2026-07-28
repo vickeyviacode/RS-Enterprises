@@ -5,14 +5,14 @@ const companyDetails = {
     'Professional AC repair, installation, cleaning, gas refilling, and maintenance services delivered by experienced technicians.',
   phone: '+91 73387 96648',
   whatsapp: '+91 73387 96648',
-  email: 'contact@rsenterprises.in',
+  email: 'rsacworks@gmail.com',
   address: {
-    street: '123, Main Road',
-    area: 'Tambaram',
+    street: '3/59, Mudichur Main Road',
+    area: 'Mannivakkam',
     city: 'Chennai',
     state: 'Tamil Nadu',
-    pincode: '600045',
-    full: '123, Main Road, Tambaram, Chennai, Tamil Nadu - 600045',
+    pincode: '600048',
+    full: '3/59, Mudichur Main Road, Mannivakkam, Chennai - 600048.',
   },
   workingHours: {
     weekday: 'Mon - Sat: 8:00 AM - 8:00 PM',
@@ -25,9 +25,8 @@ const companyDetails = {
     youtube: 'https://youtube.com/@rsenterprises',
     twitter: 'https://twitter.com/rsenterprises',
   },
-  googleMapsUrl: 'https://maps.google.com/?q=Tambaram+Chennai',
+  googleMapsUrl: 'https://maps.google.com/?q=Mudichur+Main+Road+Mannivakkam+Chennai+600048',
   bookingWhatsAppMessage: '',
 };
 
 export default companyDetails;
-
