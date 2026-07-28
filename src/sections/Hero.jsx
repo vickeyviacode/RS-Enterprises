@@ -76,45 +76,45 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Content - Floating Service Card */}
-          <div className="hidden lg:flex justify-center items-center">
+          {/* Right Content - Hero Technician Image Card */}
+          <div className="flex justify-center items-center mt-10 lg:mt-0">
             <div className="relative">
               {/* Decorative circles */}
               <div className="absolute -top-10 -right-10 w-32 h-32 bg-accent-500/20 rounded-full blur-xl" />
               <div className="absolute -bottom-5 -left-5 w-24 h-24 bg-primary-400/20 rounded-full blur-xl" />
 
-             {/* Hero Technician Image */}
-<div className="relative w-80 h-80 md:w-96 md:h-96 overflow-hidden rounded-2xl shadow-2xl">
-  <img
-    src="/service-images/ac-technician.jpg"
-    alt="RS Enterprises AC Technician"
-    className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
-    loading="eager"
-  />
+              {/* Hero Technician Image */}
+              <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 overflow-hidden rounded-2xl shadow-2xl">
+                <img
+                  src="/service-images/ac-technician.jpg"
+                  alt="RS Enterprises AC Technician"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                  loading="eager"
+                />
 
-  {/* Optional dark overlay */}
-  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
-</div>
+                {/* Optional dark overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+              </div>
 
-                {/* Floating Card */}
-                <div className="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-2xl p-4 w-56 animate-float">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-full bg-accent-100 flex items-center justify-center">
-                      <BsShieldCheck className="w-5 h-5 text-accent-600" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-primary-500 text-sm">Available Today</p>
-                      <p className="text-gray-500 text-xs">Technician ready</p>
-                    </div>
+              {/* Floating Card */}
+              <div className="absolute -bottom-5 -left-4 sm:-bottom-6 sm:-left-6 bg-white rounded-xl shadow-2xl p-3 sm:p-4 w-48 sm:w-56 animate-float">
+                <div className="flex items-center gap-3 mb-1 sm:mb-2">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-accent-100 flex items-center justify-center shrink-0">
+                    <BsShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-accent-600" />
                   </div>
-                  <div className="flex items-center gap-1">
-                    <span className="text-yellow-500 text-sm">★★★★★</span>
-                    <span className="text-gray-500 text-xs">(500+)</span>
+                  <div>
+                    <p className="font-bold text-primary-500 text-xs sm:text-sm">Available Today</p>
+                    <p className="text-gray-500 text-[10px] sm:text-xs">Technician ready</p>
                   </div>
-                  <p className="text-gray-600 text-xs mt-1">4.9 rating by customers</p>
                 </div>
+                <div className="flex items-center gap-1">
+                  <span className="text-yellow-500 text-xs sm:text-sm">★★★★★</span>
+                  <span className="text-gray-500 text-[10px] sm:text-xs">(500+)</span>
+                </div>
+                <p className="text-gray-600 text-[10px] sm:text-xs mt-1">4.9 rating by customers</p>
               </div>
             </div>
+          </div>
         </div>
       </div>
 
